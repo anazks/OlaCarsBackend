@@ -768,11 +768,13 @@ exports.getDailyFinanceReport = async (filters) => {
 
     if (startDate || endDate) {
         query.entryDate = {};
-        if (startDate) query.entryDate.$gte = new Date(startDate);
+        if (startDate) {
+            const s = String(startDate).trim();
+            query.entryDate.$gte = new Date(s.includes("T") ? s : `${s}T00:00:00.000Z`);
+        }
         if (endDate) {
-            const end = new Date(endDate);
-            end.setHours(23, 59, 59, 999);
-            query.entryDate.$lte = end;
+            const e = String(endDate).trim();
+            query.entryDate.$lte = new Date(e.includes("T") ? e : `${e}T23:59:59.999Z`);
         }
     }
 
@@ -895,10 +897,12 @@ exports.getBankBalanceSheetReport = async (filters) => {
     const BankAccount = require("../../BankAccount/Model/BankAccountModel");
     const LedgerEntry = require("../../Ledger/Model/LedgerEntryModel");
 
-    const end = endDate ? new Date(endDate) : new Date();
-    if (endDate) {
-        end.setHours(23, 59, 59, 999);
-    }
+    const end = endDate
+        ? new Date(String(endDate).trim().includes("T") ? String(endDate).trim() : `${String(endDate).trim()}T23:59:59.999Z`)
+        : new Date();
+    const startD = startDate
+        ? new Date(String(startDate).trim().includes("T") ? String(startDate).trim() : `${String(startDate).trim()}T00:00:00.000Z`)
+        : null;
 
     if (bankAccount) {
         const account = await BankAccount.findOne({ _id: bankAccount, isDeleted: false }).populate("accountingCode");
@@ -930,18 +934,14 @@ exports.getBankBalanceSheetReport = async (filters) => {
         }
 
         txQuery.entryDate = { $lte: end };
-        if (startDate) {
-            const startD = new Date(startDate);
-            startD.setHours(0, 0, 0, 0);
+        if (startD) {
             txQuery.entryDate.$gte = startD;
         }
 
         const transactions = await LedgerEntry.find(txQuery).sort({ entryDate: 1, _id: 1 }).lean();
 
         let startingBalance = account.initialBalance || 0;
-        if (startDate) {
-            const startD = new Date(startDate);
-            startD.setHours(0, 0, 0, 0);
+        if (startD) {
             const preTxQuery = { accountingCode: accCodeId, entryDate: { $lt: startD } };
             if (branch) {
                 preTxQuery.branch = branch;

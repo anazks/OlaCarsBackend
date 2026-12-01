@@ -296,7 +296,7 @@ exports.exportPdf = async (req, res) => {
         res.setHeader("Content-Type", "application/pdf");
         const dateStr = new Date().toISOString().split('T')[0];
         const filename = reportType === "PL" ? `income_statement_report_${dateStr}.pdf` : `balance_sheet_report_${dateStr}.pdf`;
-        res.setHeader("Content-Disposition", `inline; filename="${filename}"`);
+        res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
 
         // Generate and stream PDF
         ReportingPdfService.generateReportPdf(reportType, reportData, meta, res);
@@ -313,6 +313,7 @@ exports.exportExcel = async (req, res) => {
         const filters = { ...req.query };
         const user = req.user;
         const reportType = filters.reportType || "expenses";
+        const format = String(filters.format || "xlsx").toLowerCase();
 
         // Apply role-based restrictions
         if (user.role === ROLES.COUNTRYMANAGER) {
@@ -321,11 +322,27 @@ exports.exportExcel = async (req, res) => {
             filters.branch = user.branchId;
         }
 
-        const { buffer } = await ReportingExcelService.generateExcelReport(reportType, filters);
+        const { buffer, csv, rows, sheetName } = await ReportingExcelService.generateExcelReport(reportType, filters);
+        const dateLabel = (filters.startDate && filters.endDate)
+            ? `${filters.startDate}_to_${filters.endDate}`
+            : new Date().toISOString().split('T')[0];
+
+        if (format === "json") {
+            return res.status(200).json({
+                success: true,
+                sheetName,
+                data: rows
+            });
+        }
+
+        if (format === "csv") {
+            res.setHeader("Content-Type", "text/csv; charset=utf-8");
+            res.setHeader("Content-Disposition", `attachment; filename="${reportType}_report_${dateLabel}.csv"`);
+            return res.send(`\uFEFF${csv || ""}`);
+        }
 
         res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-        const dateStr = new Date().toISOString().split('T')[0];
-        const filename = `${reportType}_report_${dateStr}.xlsx`;
+        const filename = `${reportType}_report_${dateLabel}.xlsx`;
         res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
         res.send(buffer);
     } catch (error) {

@@ -1,19 +1,229 @@
 {
-  "timestamp": "2026-08-12T09:33:20.689Z",
+  "timestamp": "2026-12-01T10:59:14.109Z",
   "accountCodeId": "6a280dab4f5923cd64ec316d",
-  "totalCount": 2,
+  "totalCount": 282,
   "dateGroups": [
     {
       "_id": "2026-06-01",
+      "count": 7,
+      "totalDebit": 2000,
+      "totalCredit": 400
+    },
+    {
+      "_id": "2026-06-02",
       "count": 1,
       "totalDebit": 0,
-      "totalCredit": 100
+      "totalCredit": 500
     },
     {
       "_id": "2026-06-03",
       "count": 1,
       "totalDebit": 0,
       "totalCredit": 500
+    },
+    {
+      "_id": "2026-06-16",
+      "count": 1,
+      "totalDebit": 0,
+      "totalCredit": 280
+    },
+    {
+      "_id": "2026-06-17",
+      "count": 1,
+      "totalDebit": 0,
+      "totalCredit": 100
+    },
+    {
+      "_id": "2026-06-18",
+      "count": 1,
+      "totalDebit": 0,
+      "totalCredit": 80
+    },
+    {
+      "_id": "2026-06-21",
+      "count": 1,
+      "totalDebit": 0,
+      "totalCredit": 100
+    },
+    {
+      "_id": "2026-06-23",
+      "count": 1,
+      "totalDebit": 0,
+      "totalCredit": 200
+    },
+    {
+      "_id": "2026-06-24",
+      "count": 2,
+      "totalDebit": 0,
+      "totalCredit": 520
+    },
+    {
+      "_id": "2026-06-25",
+      "count": 3,
+      "totalDebit": 0,
+      "totalCredit": 520
+    },
+    {
+      "_id": "2026-06-26",
+      "count": 3,
+      "totalDebit": 0,
+      "totalCredit": 520
+    },
+    {
+      "_id": "2026-06-29",
+      "count": 1,
+      "totalDebit": 0,
+      "totalCredit": 30
+    },
+    {
+      "_id": "2026-07-01",
+      "count": 2,
+      "totalDebit": 0,
+      "totalCredit": 380
+    },
+    {
+      "_id": "2026-07-02",
+      "count": 2,
+      "totalDebit": 0,
+      "totalCredit": 440
+    },
+    {
+      "_id": "2026-07-03",
+      "count": 1,
+      "totalDebit": 0,
+      "totalCredit": 50
+    },
+    {
+      "_id": "2026-07-06",
+      "count": 1,
+      "totalDebit": 0,
+      "totalCredit": 100
+    },
+    {
+      "_id": "2026-07-07",
+      "count": 7,
+      "totalDebit": 0,
+      "totalCredit": 810
+    },
+    {
+      "_id": "2026-07-08",
+      "count": 2,
+      "totalDebit": 0,
+      "totalCredit": 180
+    },
+    {
+      "_id": "2026-07-09",
+      "count": 4,
+      "totalDebit": 0,
+      "totalCredit": 230
+    },
+    {
+      "_id": "2026-07-10",
+      "count": 2,
+      "totalDebit": 0,
+      "totalCredit": 570
+    },
+    {
+      "_id": "2026-07-14",
+      "count": 5,
+      "totalDebit": 0,
+      "totalCredit": 1000
+    },
+    {
+      "_id": "2026-07-15",
+      "count": 2,
+      "totalDebit": 0,
+      "totalCredit": 290
+    },
+    {
+      "_id": "2026-07-16",
+      "count": 4,
+      "totalDebit": 0,
+      "totalCredit": 820
+    },
+    {
+      "_id": "2026-07-17",
+      "count": 3,
+      "totalDebit": 0,
+      "totalCredit": 470
+    },
+    {
+      "_id": "2026-07-20",
+      "count": 2,
+      "totalDebit": 0,
+      "totalCredit": 280
+    },
+    {
+      "_id": "2026-07-21",
+      "count": 4,
+      "totalDebit": 0,
+      "totalCredit": 530
+    },
+    {
+      "_id": "2026-07-23",
+      "count": 3,
+      "totalDebit": 0,
+      "totalCredit": 110
+    },
+    {
+      "_id": "2026-07-24",
+      "count": 2,
+      "totalDebit": 0,
+      "totalCredit": 230
+    },
+    {
+      "_id": "2026-07-25",
+      "count": 2,
+      "totalDebit": 0,
+      "totalCredit": 350
+    },
+    {
+      "_id": "2026-07-28",
+      "count": 3,
+      "totalDebit": 0,
+      "totalCredit": 370
+    },
+    {
+      "_id": "2026-08-01",
+      "count": 2,
+      "totalDebit": 260.54,
+      "totalCredit": 0
+    },
+    {
+      "_id": "2026-08-06",
+      "count": 98,
+      "totalDebit": 24690,
+      "totalCredit": 0
+    },
+    {
+      "_id": "2026-09-01",
+      "count": 2,
+      "totalDebit": 0,
+      "totalCredit": 400
+    },
+    {
+      "_id": "2026-09-02",
+      "count": 2,
+      "totalDebit": 0,
+      "totalCredit": 800
+    },
+    {
+      "_id": "2026-09-04",
+      "count": 1,
+      "totalDebit": 0,
+      "totalCredit": 150
+    },
+    {
+      "_id": "2026-09-21",
+      "count": 3,
+      "totalDebit": 600,
+      "totalCredit": 300
+    },
+    {
+      "_id": "2026-11-18",
+      "count": 100,
+      "totalDebit": 0,
+      "totalCredit": 24730.54
     }
   ]
 }

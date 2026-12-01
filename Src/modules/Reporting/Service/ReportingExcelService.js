@@ -6,6 +6,19 @@ const PaymentMade = require("../../PaymentMade/Model/PaymentMadeModel");
 const Branch = require("../../Branch/Model/BranchModel");
 const AccountingCode = require("../../AccountingCode/Model/AccountingCodeModel");
 
+const buildUtcDateRange = (startDate, endDate) => {
+    const range = {};
+    if (startDate) {
+        const s = String(startDate).trim();
+        range.$gte = new Date(s.includes("T") ? s : `${s}T00:00:00.000Z`);
+    }
+    if (endDate) {
+        const e = String(endDate).trim();
+        range.$lte = new Date(e.includes("T") ? e : `${e}T23:59:59.999Z`);
+    }
+    return range;
+};
+
 exports.generateExcelReport = async (reportType, filters) => {
     const { startDate, endDate, branch, country } = filters;
     const query = {};
@@ -25,13 +38,7 @@ exports.generateExcelReport = async (reportType, filters) => {
     if (reportType === "expenses") {
         sheetName = "Operational Expenses";
         if (startDate || endDate) {
-            query.expenseDate = {};
-            if (startDate) query.expenseDate.$gte = new Date(startDate);
-            if (endDate) {
-                const end = new Date(endDate);
-                end.setHours(23, 59, 59, 999);
-                query.expenseDate.$lte = end;
-            }
+            query.expenseDate = buildUtcDateRange(startDate, endDate);
         }
 
         const expenses = await Expense.find(query)
@@ -60,13 +67,7 @@ exports.generateExcelReport = async (reportType, filters) => {
     } else if (reportType === "purchase-orders") {
         sheetName = "Purchase Orders";
         if (startDate || endDate) {
-            query.purchaseOrderDate = {};
-            if (startDate) query.purchaseOrderDate.$gte = new Date(startDate);
-            if (endDate) {
-                const end = new Date(endDate);
-                end.setHours(23, 59, 59, 999);
-                query.purchaseOrderDate.$lte = end;
-            }
+            query.purchaseOrderDate = buildUtcDateRange(startDate, endDate);
         }
 
         const orders = await PurchaseOrder.find(query)
@@ -89,13 +90,7 @@ exports.generateExcelReport = async (reportType, filters) => {
     } else if (reportType === "purchase-bills") {
         sheetName = "Purchase Bills";
         if (startDate || endDate) {
-            query.billDate = {};
-            if (startDate) query.billDate.$gte = new Date(startDate);
-            if (endDate) {
-                const end = new Date(endDate);
-                end.setHours(23, 59, 59, 999);
-                query.billDate.$lte = end;
-            }
+            query.billDate = buildUtcDateRange(startDate, endDate);
         }
 
         const bills = await Bill.find(query)
@@ -196,13 +191,7 @@ exports.generateExcelReport = async (reportType, filters) => {
     } else if (reportType === "vendor-payments") {
         sheetName = "Vendor Payments";
         if (startDate || endDate) {
-            query.paymentDate = {};
-            if (startDate) query.paymentDate.$gte = new Date(startDate);
-            if (endDate) {
-                const end = new Date(endDate);
-                end.setHours(23, 59, 59, 999);
-                query.paymentDate.$lte = end;
-            }
+            query.paymentDate = buildUtcDateRange(startDate, endDate);
         }
 
         const payments = await PaymentMade.find(query)
@@ -245,5 +234,6 @@ exports.generateExcelReport = async (reportType, filters) => {
 
     XLSX.utils.book_append_sheet(wb, ws, sheetName);
     const buffer = XLSX.write(wb, { type: "buffer", bookType: "xlsx" });
-    return { buffer, sheetName };
+    const csv = XLSX.utils.sheet_to_csv(ws);
+    return { buffer, csv, rows: data, sheetName };
 };
